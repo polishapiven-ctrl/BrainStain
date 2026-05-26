@@ -202,6 +202,33 @@ header{
 .hero-art{position:relative;min-height:665px;display:flex;align-items:end;justify-content:center;isolation:isolate}
 .hero-art:before{content:'E = mc²';position:absolute;left:2%;top:-2%;font-family:var(--script);color:#e1b5ff;font-size:46px;transform:rotate(-8deg);text-shadow:0 0 12px rgba(255,123,229,.58),0 0 26px rgba(201,133,255,.52),0 0 42px rgba(143,216,255,.18)}
 .hero-art:after{content:'⚛';position:absolute;right:8%;top:16%;font-size:155px;background:linear-gradient(135deg,#ff7be5 0%,#c985ff 42%,#78d7ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;opacity:.96;z-index:-1}
+.hero-mini-constellation{
+  position:absolute;
+  left:-18%;
+  top:22%;
+  width:150px;
+  opacity:.34;
+  z-index:-2;
+  filter:drop-shadow(0 0 5px rgba(201,133,255,.24));
+  transform:rotate(-10deg);
+}
+.hero-mini-constellation svg{
+  display:block;
+  width:100%;
+  height:auto;
+  overflow:visible;
+}
+.hero-mini-constellation path{
+  fill:none;
+  stroke:rgba(201,133,255,.42);
+  stroke-width:1.25;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.hero-mini-constellation circle{
+  fill:rgba(248,243,255,.78);
+  filter:drop-shadow(0 0 5px rgba(201,133,255,.62));
+}
 .formula{position:absolute;font-family:var(--script);color:#d7a0ff;font-size:33px;text-shadow:0 0 14px rgba(201,133,255,.28);opacity:.9}
 
 .f1{right:-2%;bottom:12%;transform:rotate(6deg)}.f2{right:6%;bottom:48%;transform:rotate(8deg)}
@@ -336,8 +363,58 @@ footer{text-align:center;padding:18px 0 46px;color:#eee}.footer-logo{font-family
   font-size:.27em;
 }.contact-anchor{scroll-margin-top:108px}
 .center-title{justify-content:center;text-align:center}
-@media(max-width:980px){.links{display:none}.nav .btn{padding:13px 20px;min-height:49px}.tag{letter-spacing:.25em}.hero{grid-template-columns:1fr;min-height:auto;padding-top:34px}.hero-art{min-height:390px;order:-1}.hero-img{width:min(350px,90vw)}.hero-art:before{font-size:30px;left:8%}.hero-art:after{font-size:96px}.formula,.bubble{display:none}.stats,.about,.grid3,.process{grid-template-columns:1fr}.stat{border-right:0}.targets{grid-template-columns:1fr 1fr}.process-step:not(:last-child):after{display:none}.review-item{flex-basis:88%}.review-form{grid-template-columns:1fr}.card{padding:26px 20px}.hero h1{font-size:52px}.lead{font-size:18px}.section{padding:13px 0}.contacts a{padding:14px}.about{text-align:left}.avatar{margin:auto}}
-@media(max-width:520px){.wrap{width:min(100% - 22px,1180px)}.logo{font-size:34px}.tag{font-size:10px;letter-spacing:.22em}.hero-art{min-height:318px}.actions .btn{width:100%;padding-left:14px;padding-right:14px}.targets{grid-template-columns:1fr}.review-item{flex-basis:92%}.footer-logo{font-size:42px}.pill{font-size:10px;padding:9px 16px}.hero h1{font-size:43px}.script{font-size:30px}.stats{gap:8px}.card{border-radius:24px}.review-form button{width:100%}}
+@media(max-width:980px){
+  .links{display:none}
+  .nav .btn{padding:13px 20px;min-height:49px}
+  .tag{letter-spacing:.18em;font-size:10px;text-align:center}
+  .hero{grid-template-columns:1fr;min-height:auto;padding:24px 0 30px;gap:8px;text-align:center}
+  .hero-art{min-height:430px;order:-1;align-items:center;justify-content:center}
+  .hero-img{width:min(330px,88vw);max-height:420px;left:0;top:0;margin:auto}
+  .hero-art:before{font-size:30px;left:6%;top:5%}
+  .hero-art:after{font-size:92px;right:5%;top:12%}
+  .formula,.bubble,.hero-mini-constellation{display:none}
+  .pill{margin-top:0;font-size:10px;max-width:92vw}
+  .hero h1{font-size:52px;text-align:center;margin-left:auto;margin-right:auto}
+  .lead{font-size:18px;text-align:center;margin:auto;max-width:620px}
+  .actions{justify-content:center}
+  .stats{grid-template-columns:1fr;max-width:360px;margin:28px auto 0;gap:10px}
+  .stat{border-right:0;justify-content:center;text-align:left}
+  .about,.grid3,.process{grid-template-columns:1fr}
+  .about{gap:24px;text-align:center}
+  .photo-slot{width:min(260px,82vw);margin:auto}
+  .targets{grid-template-columns:1fr 1fr}
+  .target{min-height:138px;padding:18px 10px}
+  .process-step:not(:last-child):after{display:none}
+  .review-item{flex-basis:88%}
+  .review-form{grid-template-columns:1fr}
+  .card{padding:26px 20px}
+  .section{padding:13px 0}
+  .contacts a{padding:14px}
+  .avatar{margin:auto}
+}
+@media(max-width:520px){
+  .wrap{width:min(100% - 22px,1180px)}
+  .nav{padding:14px 0;gap:12px}
+  .logo{font-size:34px}
+  .logo-i::before{top:-.30em;font-size:.28em}
+  .tag{font-size:9px;letter-spacing:.12em;white-space:normal;line-height:1.35;margin-top:10px}
+  .hero{padding-top:18px}
+  .hero-art{min-height:360px}
+  .hero-img{width:min(300px,86vw);max-height:370px}
+  .hero-art:before{font-size:27px;left:4%;top:4%}
+  .hero-art:after{font-size:78px;right:4%;top:12%}
+  .actions .btn{width:100%;padding-left:14px;padding-right:14px}
+  .targets{grid-template-columns:1fr}
+  .target{min-height:118px;font-size:14px}
+  .review-item{flex-basis:92%}
+  .footer-logo{font-size:42px}
+  .pill{font-size:10px;padding:9px 16px;line-height:1.45}
+  .hero h1{font-size:43px}
+  .script{font-size:30px}
+  .stats{gap:8px}
+  .card{border-radius:24px;padding:24px 18px}
+  .review-form button{width:100%}
+}
 
 
 .title-inline{
@@ -658,6 +735,16 @@ body::after{
     <div class="stats"><div class="stat"><span class="ico">⌬</span><span>Более 5 лет<br>опыта</span></div><div class="stat"><span class="ico">⚛</span><span>Индивидуальный<br>подход</span></div><div class="stat"><span class="ico">✧</span><span>Результат, который<br>чувствуется</span></div></div>
   </div>
   <div class="hero-art">
+    <div class="hero-mini-constellation" aria-hidden="true">
+      <svg viewBox="0 0 160 90">
+        <path d="M18 58 L46 28 L78 44 L104 18 L140 36"/>
+        <circle cx="18" cy="58" r="3"/>
+        <circle cx="46" cy="28" r="3.2"/>
+        <circle cx="78" cy="44" r="3"/>
+        <circle cx="104" cy="18" r="3.2"/>
+        <circle cx="140" cy="36" r="3"/>
+      </svg>
+    </div>
     <span class="formula f1">F = G · m₁m₂ / r²</span><span class="formula f2">F = ma</span>
     <img class="hero-img" src="https://i.postimg.cc/cHt0v7y6/Snimok-ekrana-2026-05-26-v-22-54-47-Photoroom.png" alt="Полина Пивень">
     <div class="bubble">На занятиях — поддержка, понятные объяснения и атмосфера, в которой хочется разбираться</div>
