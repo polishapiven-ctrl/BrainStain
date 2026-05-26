@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrainStain — физика, с которой ты на ты</title>
+<meta name="description" content="Индивидуальные занятия по физике с Полиной Пивень">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020715;
+  --bg2:#050b1d;
+  --card:rgba(7,17,39,.78);
+  --card2:rgba(11,23,55,.62);
+  --line:rgba(196,122,255,.32);
+  --line-strong:rgba(211,153,255,.72);
+  --violet:#c985ff;
+  --violet2:#6d42ff;
+  --violet3:#e5c3ff;
+  --text:#fbf8ff;
+  --muted:#ece6f6;
+  --soft:#bfb5cf;
+  --shadow:0 24px 90px rgba(0,0,0,.32), inset 0 0 60px rgba(139,84,255,.10);
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --sans:'Manrope', Arial, sans-serif;
+  --script:'Caveat', cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  color:var(--text);
+  font-family:var(--sans);
+  background:
+    radial-gradient(circle at 78% 7%,rgba(141,84,255,.35),transparent 22%),
+    radial-gradient(circle at 18% 16%,rgba(196,122,255,.12),transparent 24%),
+    radial-gradient(circle at 58% 42%,rgba(63,36,168,.24),transparent 32%),
+    linear-gradient(180deg,#010511,#061026 48%,#020715);
+  overflow-x:hidden;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+body:before{
+  content:'';
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.75) 0 1px,transparent 1.5px),
+    radial-gradient(circle,rgba(201,133,255,.7) 0 1px,transparent 1.5px);
+  background-size:120px 120px,190px 190px;
+  background-position:8px 10px,42px 64px;
+  opacity:.12;
+}
+.wrap{width:min(1180px,100% - 34px);margin:auto}
+.serif{font-family:var(--serif)}
+.script{
+  font-family:var(--script);
+  color:var(--violet);
+  font-size:clamp(29px,3vw,38px);
+  line-height:1.04;
+  margin:24px 0 0;
+  text-shadow:0 0 18px rgba(201,133,255,.38);
+  transform:rotate(-2deg);
+}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(2,7,21,.72);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(201,133,255,.16);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:24px}
+.brand{display:block;text-decoration:none;color:white;min-width:max-content}
+.logo{
+  font-family:var(--serif);
+  font-size:clamp(38px,4.8vw,55px);
+  letter-spacing:.035em;
+  line-height:.78;
+  font-weight:500;
+}
+.logo:before,.logo:after{content:none}
+.logo-i{
+  position:relative;
+  display:inline-block;
+}
+.logo-i::before{
+  content:'⚛';
+  position:absolute;
+  left:50%;
+  top:-.34em;
+  transform:translateX(-50%);
+  font-family:var(--sans);
+  font-size:.29em;
+  line-height:1;
+  color:#c985ff;
+  -webkit-text-fill-color:#c985ff;
+  text-shadow:0 0 8px rgba(201,133,255,.55);
+}
+.tag{
+  font-size:11px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:#e9e1f4;
+  margin-top:14px;
+  font-weight:500;
+  white-space:nowrap;
+}
+.links{display:flex;gap:30px;align-items:center}
+.links a,.btn{color:white;text-decoration:none}
+.links a{
+  font-size:15px;
+  font-weight:500;
+  letter-spacing:.01em;
+  padding:10px 0;
+  color:#f4efff;
+  border-bottom:1px solid transparent;
+  transition:.2s ease;
+}
+.links a:hover,.links a:focus-visible{color:var(--violet3);border-bottom-color:var(--violet);outline:none}
+.btn,.arrow,.contact-link{-webkit-tap-highlight-color:transparent}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  border-radius:999px;
+  padding:16px 29px;
+  min-height:56px;
+  background:linear-gradient(135deg,#965aff 0%,#6c3fff 47%,#4726df 100%);
+  box-shadow:0 0 38px rgba(111,61,255,.38), inset 0 1px 0 rgba(255,255,255,.22);
+  border:1.5px solid rgba(255,255,255,.34);
+  font-family:var(--sans);
+  font-weight:600;
+  letter-spacing:.005em;
+  line-height:1.2;
+  cursor:pointer;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn:hover,.btn:focus-visible{
+  transform:translateY(-2px);
+  border-color:rgba(255,255,255,.82);
+  box-shadow:0 0 0 5px rgba(201,133,255,.16),0 0 44px rgba(139,84,255,.54);
+  outline:none;
+}
+.btn.secondary{
+  background:rgba(4,10,26,.34);
+  backdrop-filter:blur(10px);
+  border:1.5px solid rgba(255,255,255,.48);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.hero{min-height:calc(100vh - 92px);display:grid;grid-template-columns:1fr .95fr;gap:34px;align-items:center;padding:18px 0 28px}
+.pill{
+  margin-top:-22px;
+  display:inline-block;
+  max-width:100%;
+  border:1px solid rgba(201,133,255,.42);
+  border-radius:999px;
+  padding:10px 24px;
+  color:#dbaaff;
+  text-transform:uppercase;
+  font-size:12px;
+  letter-spacing:.055em;
+  line-height:1.35;
+  background:rgba(5,12,30,.34);
+  box-shadow:inset 0 0 22px rgba(201,133,255,.06);
+}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(56px,7.8vw,96px);
+  font-weight:500;
+  line-height:.98;
+  margin:28px 0 24px;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.hero h1 span{
+  display:block;
+  font-family:var(--script);
+  font-size:.88em;
+  letter-spacing:-.02em;
+  line-height:.85;
+  font-weight:500;
+  background:linear-gradient(
+    90deg,
+    #ff7be5 0%,
+    #c985ff 42%,
+    #8fd8ff 100%
+  );
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:
+    0 0 14px rgba(201,133,255,.28),
+    0 0 24px rgba(143,216,255,.12);
+  transform:rotate(-1deg);
+}
+.lead{font-size:clamp(19px,2vw,23px);line-height:1.58;color:#f3effc;max-width:590px;margin:0;font-weight:400}
+.actions{display:flex;gap:16px;flex-wrap:wrap;margin:32px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.stat{display:flex;gap:14px;align-items:center;border-right:1px solid rgba(201,133,255,.24);min-height:60px;color:#f0eaff;line-height:1.48;font-size:15px;font-weight:500}
+.stat:last-child{border-right:0}
+.ico{font-size:34px;color:var(--violet);line-height:1;text-shadow:0 0 16px rgba(201,133,255,.42)}
+.hero-art{position:relative;min-height:665px;display:flex;align-items:end;justify-content:center;isolation:isolate}
+.hero-art:before{content:'E = mc²';position:absolute;left:2%;top:-2%;font-family:var(--script);color:#e1b5ff;font-size:46px;transform:rotate(-8deg);text-shadow:0 0 12px rgba(255,123,229,.58),0 0 26px rgba(201,133,255,.52),0 0 42px rgba(143,216,255,.18)}
+.hero-art:after{content:'⚛';position:absolute;right:8%;top:16%;font-size:155px;background:linear-gradient(135deg,#ff7be5 0%,#c985ff 42%,#78d7ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;opacity:.96;z-index:-1}
+.formula{position:absolute;font-family:var(--script);color:#d7a0ff;font-size:33px;text-shadow:0 0 14px rgba(201,133,255,.28);opacity:.9}
+
+.f1{right:-2%;bottom:12%;transform:rotate(6deg)}.f2{right:6%;bottom:48%;transform:rotate(8deg)}
+.hero-img{
+  width:min(430px,92%);
+  max-height:620px;
+  height:auto;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 0 62px rgba(154,84,255,.27));
+  border-radius:0;
+  position:relative;
+  left:-110px;
+  top:-28px;
+  z-index:2;
+}
+.bubble{
+  position:absolute;
+  right:-2%;
+  top:-1%;
+  width:220px;
+  padding:20px 22px;
+  border-radius:32px;
+  background:rgba(11,18,45,.48);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(201,133,255,.18);
+  text-align:center;
+  line-height:1.62;
+  color:#f2ecff;
+  font-size:14px;
+  box-shadow:
+    inset 0 0 18px rgba(201,133,255,.04),
+    0 8px 22px rgba(0,0,0,.16);
+}
+.bubble::before,
+.bubble::after{
+  content:'';
+  position:absolute;
+  border-radius:50%;
+  background:rgba(11,18,45,.72);
+  border:1px solid rgba(201,133,255,.20);
+}
+.bubble::before{
+  width:14px;
+  height:14px;
+  left:24px;
+  bottom:-14px;
+}
+.bubble::after{
+  width:7px;
+  height:7px;
+  left:12px;
+  bottom:-28px;
+}
+.section{padding:28px 0}
+.card{
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:linear-gradient(135deg,rgba(8,18,42,.88),rgba(4,10,28,.78));
+  box-shadow:var(--shadow);
+  padding:34px;
+  position:relative;
+  overflow:hidden;
+}
+.card:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 0,rgba(201,133,255,.11),transparent 28%),linear-gradient(135deg,rgba(255,255,255,.05),transparent 38%);opacity:.78}
+.card>*{position:relative}
+.about{display:grid;grid-template-columns:230px 1fr 1.16fr;gap:34px;align-items:center}
+.photo-slot{
+  width:240px;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  object-position:center 26%;
+  border-radius:32px;
+  border:1.5px solid rgba(201,133,255,.30);
+  box-shadow:
+    0 18px 42px rgba(0,0,0,.30),
+    0 0 24px rgba(139,84,255,.14);
+  overflow:hidden;
+  background:rgba(12,22,52,.42);
+}
+.about-copy{text-align:center;display:flex;flex-direction:column;align-items:center}
+.about-copy p{max-width:520px}
+.about-copy h2{text-align:center;justify-content:center}
+.about-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 0}
+.about-tag{border:1px solid rgba(201,133,255,.28);border-radius:999px;padding:8px 13px;background:rgba(116,74,214,.16);color:#efe7ff;font-size:13px;font-weight:600}
+.edu-main,.edu-meta,.edu-accent{
+  font-size:17px;
+  font-weight:400;
+  line-height:1.55;
+  color:#d8cff7;
+  margin:0;
+}
+.edu-meta{
+  color:#d8cff7;
+  margin-top:10px;
+}
+.edu-meta span{font-size:14px;color:#b8acd8}
+.edu-accent{color:#efe7ff;font-weight:600}
+.avatar{width:198px;height:198px;border-radius:50%;object-fit:cover;border:2px solid #bc77ff;box-shadow:0 0 40px rgba(185,112,255,.64), inset 0 0 20px rgba(255,255,255,.2)}
+h2{
+  font-family:var(--serif);
+  font-size:clamp(34px,3.8vw,44px);
+  font-weight:500;
+  margin:0 0 20px;
+  line-height:1.04;
+  letter-spacing:-.018em;
+}
+.about p,.small{color:#f2ecff;line-height:1.68;font-size:16px;margin:0 0 12px;font-weight:400}
+b,strong{font-weight:700;color:#fff}.targets{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.target{text-align:center;border:1px solid rgba(201,133,255,.23);border-radius:20px;padding:20px 12px;background:rgba(12,22,52,.50);line-height:1.56;font-size:14px;color:#f2edff;min-height:164px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.target .ico{display:block;margin-bottom:12px;font-size:42px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.info-list{display:grid;gap:24px;margin:22px 0 26px}.info-row{display:grid;grid-template-columns:54px 1fr;gap:17px;align-items:start;color:#f1edff;line-height:1.58;font-size:16px}.circle{
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:rgba(116,74,214,.22);
+  border:1px solid rgba(201,133,255,.28);
+  backdrop-filter:blur(10px);
+  font-size:25px;
+  color:#e7d8ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 0 18px rgba(139,84,255,.10);
+}
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;text-align:center}.process-step{position:relative;padding:12px 8px;color:#f1edff;line-height:1.52}.process-step p{margin:10px 0 0}.process-step:not(:last-child):after{content:'⟶';position:absolute;right:-18px;top:34px;color:var(--violet);font-size:31px;font-weight:400;text-shadow:0 0 12px rgba(201,133,255,.4)}
+.contacts a{display:grid;grid-template-columns:58px 1fr;gap:17px;align-items:center;color:#fff;text-decoration:none;margin:18px 0;padding:13px;border:1.5px solid rgba(201,133,255,.34);border-radius:22px;background:rgba(8,17,42,.42);transition:.18s ease}.contacts a:hover,.contacts a:focus-visible{border-color:var(--line-strong);box-shadow:0 0 0 4px rgba(196,122,255,.14);outline:none;transform:translateY(-1px)}
+.reviews-section{padding:36px 0 78px}.reviews-title{text-align:center}.reviews-subtitle{margin:0 auto 30px;max-width:720px;text-align:center;color:#e5ddec;line-height:1.62;font-size:16px}.review-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}.review-form textarea{grid-column:1/-1;min-height:136px;resize:vertical}.review-form input,.review-form textarea{width:100%;border:1.5px solid rgba(201,133,255,.34);border-radius:20px;background:rgba(6,14,34,.76);color:#fff;padding:17px 19px;font:500 16px var(--sans);outline:none}.review-form input::placeholder,.review-form textarea::placeholder{color:#aaa0bb}.review-form input:focus,.review-form textarea:focus{border-color:var(--line-strong);box-shadow:0 0 0 4px rgba(196,122,255,.14)}.review-form button{grid-column:1/-1;justify-self:center}.reviews-list{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 20px;scrollbar-color:#6d36d9 rgba(255,255,255,.08)}.review-item{flex:0 0 calc(50% - 8px);scroll-snap-align:start;border:1px solid rgba(201,133,255,.28);border-radius:24px;background:rgba(10,20,48,.66);padding:22px;min-height:188px}.review-item strong{display:block;margin-bottom:8px;font-size:17px}.review-item span{display:block;margin-bottom:13px;color:var(--violet);font-size:14px;font-weight:600}.review-item p{margin:0;color:#f2ecff;line-height:1.62;font-size:15px}.review-controls{display:flex;justify-content:center;gap:12px;margin-top:6px}.arrow{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(201,133,255,.52);background:rgba(6,14,34,.8);color:#fff;font-size:25px;cursor:pointer;transition:.18s ease}.arrow:hover,.arrow:focus-visible{border-color:rgba(255,255,255,.75);box-shadow:0 0 0 4px rgba(196,122,255,.14);outline:none}
+footer{text-align:center;padding:18px 0 46px;color:#eee}.footer-logo{font-family:var(--serif);font-size:56px;letter-spacing:.05em}.footer-logo:before,.footer-logo:after{content:none}
+.footer-logo-i::before{
+  top:-.18em;
+  font-size:.27em;
+}.contact-anchor{scroll-margin-top:108px}
+.center-title{justify-content:center;text-align:center}
+@media(max-width:980px){.links{display:none}.nav .btn{padding:13px 20px;min-height:49px}.tag{letter-spacing:.25em}.hero{grid-template-columns:1fr;min-height:auto;padding-top:34px}.hero-art{min-height:390px;order:-1}.hero-img{width:min(350px,90vw)}.hero-art:before{font-size:30px;left:8%}.hero-art:after{font-size:96px}.formula,.bubble{display:none}.stats,.about,.grid3,.process{grid-template-columns:1fr}.stat{border-right:0}.targets{grid-template-columns:1fr 1fr}.process-step:not(:last-child):after{display:none}.review-item{flex-basis:88%}.review-form{grid-template-columns:1fr}.card{padding:26px 20px}.hero h1{font-size:52px}.lead{font-size:18px}.section{padding:13px 0}.contacts a{padding:14px}.about{text-align:left}.avatar{margin:auto}}
+@media(max-width:520px){.wrap{width:min(100% - 22px,1180px)}.logo{font-size:34px}.tag{font-size:10px;letter-spacing:.22em}.hero-art{min-height:318px}.actions .btn{width:100%;padding-left:14px;padding-right:14px}.targets{grid-template-columns:1fr}.review-item{flex-basis:92%}.footer-logo{font-size:42px}.pill{font-size:10px;padding:9px 16px}.hero h1{font-size:43px}.script{font-size:30px}.stats{gap:8px}.card{border-radius:24px}.review-form button{width:100%}}
+
+
+.title-inline{
+  display:inline-flex;
+  align-items:center;
+  white-space:nowrap;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.heart-inline{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-left:10px;
+  margin-right:0;
+  line-height:1;
+  flex-shrink:0;
+  white-space:nowrap;
+}
+
+h2{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:nowrap;
+  gap:0;
+  width:100%;
+  overflow:hidden;
+}
+
+
+
+body::before,
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+
+body::before{
+  opacity:.62;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(150,78,255,.26) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 18%, rgba(199,101,255,.38) 0 2px, transparent 4px),
+    radial-gradient(circle at 18% 82%, rgba(118,57,230,.32) 0 2px, transparent 4px),
+    radial-gradient(circle at 78% 74%, rgba(199,101,255,.32) 0 2px, transparent 4px),
+    radial-gradient(circle at 44% 38%, rgba(255,255,255,.18) 0 1px, transparent 2px),
+    radial-gradient(circle at 64% 52%, rgba(255,255,255,.16) 0 1px, transparent 2px);
+  background-size: 420px 420px, 520px 520px, 600px 600px, 480px 480px, 180px 180px, 240px 240px;
+  filter: drop-shadow(0 0 8px rgba(157,88,232,.5));
+}
+
+body::after{
+  opacity:.48;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='900' height='900' viewBox='0 0 900 900' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239d58e8' stroke-width='1.1' stroke-linecap='round' opacity='.72'%3E%3Cellipse cx='148' cy='160' rx='92' ry='28' transform='rotate(-20 148 160)'/%3E%3Cellipse cx='148' cy='160' rx='92' ry='28' transform='rotate(36 148 160)'/%3E%3Cellipse cx='148' cy='160' rx='92' ry='28' transform='rotate(92 148 160)'/%3E%3Ccircle cx='148' cy='160' r='7' fill='%23c77cff' stroke='none'/%3E%3Cpath d='M620 120 C700 60 790 84 836 150 C752 128 702 170 654 244 C610 310 520 324 462 270 C548 276 578 198 620 120Z' opacity='.34'/%3E%3Cpath d='M640 132 C710 96 772 112 812 154' opacity='.5'/%3E%3Ccircle cx='690' cy='182' r='3' fill='%23c77cff' stroke='none'/%3E%3Cpath d='M74 670 C170 592 292 604 390 675 C268 650 178 690 82 760 C40 792 18 732 74 670Z' opacity='.32'/%3E%3Cpath d='M92 698 C190 642 284 648 360 688' opacity='.52'/%3E%3Cellipse cx='720' cy='690' rx='118' ry='34' transform='rotate(17 720 690)' opacity='.58'/%3E%3Cellipse cx='720' cy='690' rx='118' ry='34' transform='rotate(-31 720 690)' opacity='.42'/%3E%3Ccircle cx='720' cy='690' r='8' fill='%23c77cff' stroke='none'/%3E%3C/g%3E%3Cg stroke='%23c77cff' stroke-width='1' opacity='.52'%3E%3Cpath d='M260 350 L318 318 L376 352 L376 420 L318 454 L260 420 Z'/%3E%3Cpath d='M318 318 L318 454 M260 350 L376 420 M376 352 L260 420'/%3E%3Ccircle cx='318' cy='318' r='3' fill='%23c77cff'/%3E%3Ccircle cx='376' cy='352' r='3' fill='%23c77cff'/%3E%3Ccircle cx='260' cy='420' r='3' fill='%23c77cff'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 900px 900px;
+  background-position: 0 0;
+  mix-blend-mode:screen;
+  filter: drop-shadow(0 0 12px rgba(157,88,232,.42));
+}
+
+
+
+
+
+
+
+/* ===== Recognizable Real Constellation Background ===== */
+body{
+  background:
+    radial-gradient(circle at 76% 10%, rgba(84,37,214,.10), transparent 28%),
+    radial-gradient(circle at 14% 32%, rgba(64,173,255,.05), transparent 26%),
+    linear-gradient(to bottom,#01040d 0%,#020816 36%,#01040d 100%);
+}
+
+body::before,
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* Sparse small stars */
+body::before{
+  opacity:.42;
+  background-image:
+    radial-gradient(circle at 10% 14%, rgba(255,255,255,.78) 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 25% 23%, rgba(176,103,255,.70) 0 1px, transparent 2px),
+    radial-gradient(circle at 41% 10%, rgba(120,215,255,.60) 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 63% 18%, rgba(255,255,255,.70) 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 82% 12%, rgba(176,103,255,.66) 0 1px, transparent 2px),
+    radial-gradient(circle at 91% 31%, rgba(120,215,255,.60) 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 16% 48%, rgba(176,103,255,.60) 0 1px, transparent 2px),
+    radial-gradient(circle at 35% 56%, rgba(255,255,255,.62) 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 52% 44%, rgba(120,215,255,.56) 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 72% 55%, rgba(176,103,255,.60) 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 62%, rgba(255,255,255,.64) 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 8% 82%, rgba(120,215,255,.58) 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 28% 88%, rgba(176,103,255,.60) 0 1px, transparent 2px),
+    radial-gradient(circle at 48% 80%, rgba(255,255,255,.62) 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 70% 90%, rgba(120,215,255,.56) 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 92% 84%, rgba(176,103,255,.64) 0 1px, transparent 2px);
+  filter:
+    drop-shadow(0 0 4px rgba(176,103,255,.35))
+    drop-shadow(0 0 9px rgba(120,215,255,.16));
+}
+
+/* Recognizable real constellations */
+body::after{
+  opacity:.82;
+  background-image:
+    /* Большая Медведица / Big Dipper: ковш + ручка */
+    url("data:image/svg+xml,%3Csvg width='420' height='250' viewBox='0 0 420 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='1.2' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' stroke='%23c985ff' stroke-width='1.25' fill='none' stroke-linecap='round' opacity='.88'%3E%3Cpath d='M42 160 L94 116 L154 128 L174 176 L112 192 L94 116'/%3E%3Cpath d='M154 128 L216 96 L284 84 L352 54'/%3E%3Ccircle cx='42' cy='160' r='3.5' fill='%23fff'/%3E%3Ccircle cx='94' cy='116' r='3.3' fill='%23c985ff'/%3E%3Ccircle cx='154' cy='128' r='3.3' fill='%2378d7ff'/%3E%3Ccircle cx='174' cy='176' r='3.3' fill='%23fff'/%3E%3Ccircle cx='112' cy='192' r='3.3' fill='%23c985ff'/%3E%3Ccircle cx='216' cy='96' r='3.3' fill='%2378d7ff'/%3E%3Ccircle cx='284' cy='84' r='3.3' fill='%23fff'/%3E%3Ccircle cx='352' cy='54' r='3.6' fill='%23c985ff'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Орион: плечи, пояс, ноги */
+    url("data:image/svg+xml,%3Csvg width='330' height='390' viewBox='0 0 330 390' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='1.2' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' stroke='%2378d7ff' stroke-width='1.1' fill='none' stroke-linecap='round' opacity='.84'%3E%3Cpath d='M82 64 L136 142 L118 250 L66 330'/%3E%3Cpath d='M242 70 L190 146 L208 252 L266 326'/%3E%3Cpath d='M136 142 L190 146'/%3E%3Cpath d='M118 250 L208 252'/%3E%3Cpath d='M140 180 L164 190 L188 200'/%3E%3Ccircle cx='82' cy='64' r='3.6' fill='%23fff'/%3E%3Ccircle cx='242' cy='70' r='3.6' fill='%23c985ff'/%3E%3Ccircle cx='136' cy='142' r='3.3' fill='%2378d7ff'/%3E%3Ccircle cx='190' cy='146' r='3.3' fill='%23fff'/%3E%3Ccircle cx='118' cy='250' r='3.2' fill='%23c985ff'/%3E%3Ccircle cx='208' cy='252' r='3.2' fill='%2378d7ff'/%3E%3Ccircle cx='66' cy='330' r='3.5' fill='%23fff'/%3E%3Ccircle cx='266' cy='326' r='3.5' fill='%23c985ff'/%3E%3Ccircle cx='140' cy='180' r='2.4' fill='%23fff'/%3E%3Ccircle cx='164' cy='190' r='2.4' fill='%23fff'/%3E%3Ccircle cx='188' cy='200' r='2.4' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Кассиопея: узнаваемая W */
+    url("data:image/svg+xml,%3Csvg width='360' height='190' viewBox='0 0 360 190' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='1.15' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' stroke='%23dca7ff' stroke-width='1.15' fill='none' stroke-linecap='round' opacity='.82'%3E%3Cpath d='M34 114 L94 58 L154 126 L222 52 L306 112'/%3E%3Ccircle cx='34' cy='114' r='3.3' fill='%23fff'/%3E%3Ccircle cx='94' cy='58' r='3.4' fill='%23c985ff'/%3E%3Ccircle cx='154' cy='126' r='3.3' fill='%2378d7ff'/%3E%3Ccircle cx='222' cy='52' r='3.4' fill='%23fff'/%3E%3Ccircle cx='306' cy='112' r='3.3' fill='%23c985ff'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Лебедь / Northern Cross */
+    url("data:image/svg+xml,%3Csvg width='320' height='300' viewBox='0 0 320 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='1.1' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' stroke='%23c985ff' stroke-width='1.1' fill='none' stroke-linecap='round' opacity='.80'%3E%3Cpath d='M160 36 L160 104 L160 172 L160 262'/%3E%3Cpath d='M62 144 L160 172 L258 128'/%3E%3Ccircle cx='160' cy='36' r='3.3' fill='%23fff'/%3E%3Ccircle cx='160' cy='104' r='3.1' fill='%23c985ff'/%3E%3Ccircle cx='160' cy='172' r='3.3' fill='%2378d7ff'/%3E%3Ccircle cx='160' cy='262' r='3.3' fill='%23fff'/%3E%3Ccircle cx='62' cy='144' r='3.1' fill='%23c985ff'/%3E%3Ccircle cx='258' cy='128' r='3.1' fill='%2378d7ff'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Скорпион: длинный изгиб с хвостом */
+    url("data:image/svg+xml,%3Csvg width='390' height='250' viewBox='0 0 390 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='1' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' stroke='%2378d7ff' stroke-width='1.05' fill='none' stroke-linecap='round' opacity='.74'%3E%3Cpath d='M42 90 L86 118 L128 106 L168 132 L206 166 L252 188 L300 166 L342 122 L324 74'/%3E%3Ccircle cx='42' cy='90' r='3' fill='%23fff'/%3E%3Ccircle cx='86' cy='118' r='3' fill='%23c985ff'/%3E%3Ccircle cx='128' cy='106' r='3' fill='%2378d7ff'/%3E%3Ccircle cx='168' cy='132' r='3' fill='%23fff'/%3E%3Ccircle cx='206' cy='166' r='3.2' fill='%23c985ff'/%3E%3Ccircle cx='252' cy='188' r='3' fill='%2378d7ff'/%3E%3Ccircle cx='300' cy='166' r='3' fill='%23fff'/%3E%3Ccircle cx='342' cy='122' r='3.1' fill='%23c985ff'/%3E%3Ccircle cx='324' cy='74' r='3' fill='%2378d7ff'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-size:
+    240px auto,
+    185px auto,
+    210px auto,
+    190px auto,
+    210px auto;
+  background-position:
+    left 4% top 160px,
+    right 7% top 142px,
+    center top 72px,
+    left 7% bottom 27%,
+    right 10% bottom 13%;
+  filter:
+    drop-shadow(0 0 7px rgba(201,133,255,.60))
+    drop-shadow(0 0 16px rgba(120,215,255,.25));
+}
+
+.wrap,
+.card,
+header,
+footer,
+main{
+  position:relative;
+  z-index:1;
+}
+
+
+
+
+
+
+.target .ico{
+  color:#b067ff;
+  text-shadow:
+    0 0 8px rgba(176,103,255,.65),
+    0 0 18px rgba(120,215,255,.25);
+  filter:drop-shadow(0 0 10px rgba(176,103,255,.45));
+  font-weight:700;
+}
+
+.ico.no-glow{
+  text-shadow:none !important;
+  filter:none !important;
+}
+
+
+.marker-text{
+  display:block;
+  text-align:center;
+  position:relative;
+  width:100%;
+}
+
+
+.marker-text::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%) rotate(-1deg);
+  bottom:-7px;
+  width:92%;
+  height:3px;
+  background:linear-gradient(
+    90deg,
+    rgba(255,97,230,.0) 0%,
+    rgba(255,97,230,.82) 12%,
+    rgba(176,103,255,.92) 48%,
+    rgba(120,215,255,.72) 84%,
+    rgba(120,215,255,0) 100%
+  );
+  border-radius:999px;
+  filter:
+    blur(.15px)
+    drop-shadow(0 0 4px rgba(176,103,255,.45));
+  opacity:.92;
+}
+
+
+
+
+
+
+.hero-underline{
+  position:relative;
+  display:inline-block;
+}
+
+.hero-underline::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:100%;
+  height:2px;
+  border-radius:999px;
+  background:linear-gradient(
+    90deg,
+    rgba(255,97,230,.0) 0%,
+    rgba(255,97,230,.82) 12%,
+    rgba(176,103,255,.92) 48%,
+    rgba(120,215,255,.72) 84%,
+    rgba(120,215,255,0) 100%
+  );
+  filter:drop-shadow(0 0 4px rgba(176,103,255,.45));
+}
+
+
+
+/* ===== Data-driven constellations layer ===== */
+body::after{
+  background-image:none !important;
+}
+
+.constellation-layer{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.constellation{
+  position:absolute;
+  width:var(--size,220px);
+  opacity:var(--opacity,.78);
+  transform:
+    translate(-50%,-50%)
+    rotate(var(--rotate,0deg))
+    scale(var(--scale,1));
+  transform-origin:center;
+  filter:
+    drop-shadow(0 0 7px rgba(201,133,255,.58))
+    drop-shadow(0 0 16px rgba(120,215,255,.22));
+}
+
+.constellation svg{
+  display:block;
+  width:100%;
+  height:auto;
+  overflow:visible;
+}
+
+.constellation path{
+  fill:none;
+  stroke:rgba(201,133,255,.82);
+  stroke-width:1.15;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.constellation .star-white{fill:#fff}
+.constellation .star-violet{fill:#c985ff}
+.constellation .star-blue{fill:#78d7ff}
+
+.constellation circle{
+  filter:drop-shadow(0 0 5px rgba(201,133,255,.72));
+}
+
+@media(max-width:980px){
+  .constellation{opacity:calc(var(--opacity,.78) * .64)}
+  .constellation[data-hide-tablet="true"]{display:none}
+}
+
+@media(max-width:520px){
+  .constellation{opacity:calc(var(--opacity,.78) * .48)}
+  .constellation[data-hide-mobile="true"]{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="constellation-layer" id="constellationLayer" aria-hidden="true"></div>
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><div class="logo">Bra<span class="logo-i">ı</span>nSta<span class="logo-i">ı</span>n</div><div class="tag">Физика, с которой ты на ты</div></a>
+    <nav class="links" aria-label="Главное меню"><a href="#about">Обо мне</a><a href="#lessons">Занятия</a><a href="#format">Формат</a><a href="#process">Как проходит</a><a href="#reviews">Отзывы</a></nav>
+    <a class="btn" href="#contacts">Записаться ↗</a>
+  </div>
+</header>
+<main id="top" style="position:relative;z-index:1;">
+<section class="wrap hero">
+  <div>
+    <span class="pill">Физика — это просто, если с тобой на одной волне</span>
+    
+<h1>Физика —<br>это не страшно.<span class="hero-underline">Это увлекательно!</span></h1>
+
+    <p class="lead">Помогаю разобраться в сложных темах, полюбить физику и уверенно двигаться к своим целям ✨</p>
+    <div class="actions"><a class="btn" href="#contacts">Записаться на пробное занятие</a><a class="btn secondary" href="#about">Подробнее ↓</a></div>
+    <div class="stats"><div class="stat"><span class="ico">⌬</span><span>Более 5 лет<br>опыта</span></div><div class="stat"><span class="ico">⚛</span><span>Индивидуальный<br>подход</span></div><div class="stat"><span class="ico">✧</span><span>Результат, который<br>чувствуется</span></div></div>
+  </div>
+  <div class="hero-art">
+    <span class="formula f1">F = G · m₁m₂ / r²</span><span class="formula f2">F = ma</span>
+    <img class="hero-img" src="https://i.postimg.cc/cHt0v7y6/Snimok-ekrana-2026-05-26-v-22-54-47-Photoroom.png" alt="Полина Пивень">
+    <div class="bubble">На занятиях — поддержка, понятные объяснения и атмосфера, в которой хочется разбираться</div>
+  </div>
+</section>
+<section id="about" class="wrap section"><div class="card about"><img class="photo-slot" src="https://i.postimg.cc/25fpSpj3/foto-na-zaavlenie.jpg" alt="Полина Пивень"><div class="about-copy"><h2>Пивень Полина Александровна</h2><p class="edu-main">◈ Бакалавриат и магистратура по направлению «Физика»</p><p class="edu-meta">СПбПУ им. Петра Великого<br><span>2019 — бакалавриат</span><br><span>2021 — магистратура</span></p><p class="edu-accent">◈ Красный диплом магистратуры</p><p>◈ Веду занятия более 5 лет и помогаю не просто решать задачи, а действительно понимать физику и чувствовать уверенность в своих знаниях.</p></div><div id="lessons"><h2 class="center-title">Занятия для тех, кто...</h2><div class="targets"><div class="target"><span class="ico no-glow">🪐</span>хочет понять физику по-настоящему</div><div class="target"><span class="ico no-glow">🎯</span>готовится к ЕГЭ, ОГЭ, вузу и контрольным</div><div class="target"><span class="ico no-glow">📈</span>хочет улучшить успеваемость и закрепить знания</div><div class="target"><span class="ico no-glow">🔭</span>просто любит разбираться в мире вокруг</div></div></div></div></section>
+<section class="wrap section"><div class="grid3"><article id="format" class="card"><h2 class="center-title"><span class="title-inline">Формат</span><span class="heart-inline">♡</span></h2><div class="info-list"><div class="info-row"><span class="circle">⌘</span><div><b>Приоритет — онлайн</b><br><span class="small">Занятия проходят в Яндекс Телемост или СберДжаз — спокойно и в удобном темпе.</span></div></div><div class="info-row"><span class="circle">⌂</span><div><b>Возможны очные занятия</b><br><span class="small">Условия обсудим индивидуально.</span></div></div></div><p class="script"><span class="marker-text">Главное — комфорт и результат!</span></p></article><article class="card"><h2 class="center-title"><span class="title-inline">Пробное</span><span class="heart-inline">♡</span></h2><div class="info-list"><div class="info-row"><span class="circle">◈</span><div>Бесплатно при условии дальнейших занятий.</div></div><div class="info-row"><span class="circle">◷</span><div style="display:flex;align-items:center;min-height:54px;">Длительность — 40 минут</div></div><div class="info-row"><span class="circle">⚛</span><div>Познакомимся, определим цели и наметим понятный план работы.</div></div></div><p class="script"><span class="marker-text">Первый шаг к уверенности в своих силах!</span></p></article><article id="contacts" class="card contacts contact-anchor"><h2 class="center-title"><span class="title-inline">Контакты</span><span class="heart-inline">♡</span></h2><a href="https://t.me/Appolinariya" target="_blank" rel="noopener"><span class="circle">➤</span><span>Telegram<br><b>@Appolinariya</b></span></a><a href="https://vk.com/blue_dream" target="_blank" rel="noopener"><span class="circle">VK</span><span>ВКонтакте<br><b>@blue_dream</b></span></a><p class="script"><span class="marker-text">Буду рада ответить на любые вопросы!</span></p></article></div></section>
+<section id="process" class="wrap section"><div class="card"><h2 style="text-align:center;justify-content:center;"><span class="title-inline">Как проходят занятия</span><span class="heart-inline">♡</span></h2><div class="process"><div class="process-step"><span class="ico">💬</span><p>Обсуждаем цели и текущий уровень</p></div><div class="process-step"><span class="ico">📖</span><p>Разбираем теорию понятным языком</p></div><div class="process-step"><span class="ico">🧩</span><p>Решаем задачи и закрепляем материал</p></div><div class="process-step"><span class="ico">✅</span><p>Отслеживаем прогресс и радуемся результатам</p></div><div class="process-step"><span class="ico">⭐</span><p>Ты понимаешь, ты можешь, ты справляешься!</p></div></div></div></section>
+<section class="wrap reviews-section" id="reviews"><div class="card"><h2 class="reviews-title" style="justify-content:center;text-align:center;"><span class="title-inline">Отзывы</span><span class="heart-inline">♡</span></h2><p class="reviews-subtitle">Здесь можно оставить отзыв о занятиях. Новые отзывы появляются первыми, а старые остаются в ленте — их можно листать вправо и влево.</p><form class="review-form" id="reviewForm"><input id="reviewName" type="text" placeholder="Ваше имя" required><input id="reviewClass" type="text" placeholder="Например: ЕГЭ / ОГЭ / 8 класс"><textarea id="reviewText" placeholder="Напишите отзыв..." required></textarea><button class="btn" type="submit">Опубликовать отзыв</button></form><div class="reviews-shell"><div class="reviews-list" id="reviewsList"></div><div class="review-controls"><button class="arrow" id="prevReview" type="button" aria-label="Предыдущие отзывы">‹</button><button class="arrow" id="nextReview" type="button" aria-label="Следующие отзывы">›</button></div></div></div></section>
+</main>
+<footer><footer><div class="footer-logo">Bra<span class="logo-i footer-logo-i">ı</span>nSta<span class="logo-i footer-logo-i">ı</span>n</div><div class="tag">Физика, с которой ты на ты</div></footer>
+<script>
+(function(){
+  const layer = document.getElementById('constellationLayer');
+  if(!layer) return;
+
+  const constellationShapes = {
+    'Кассиопея': `
+      <svg viewBox="0 0 360 190" aria-hidden="true">
+        <path d="M34 114 L94 58 L154 126 L222 52 L306 112"/>
+        <circle class="star-white" cx="34" cy="114" r="3.3"/>
+        <circle class="star-violet" cx="94" cy="58" r="3.4"/>
+        <circle class="star-blue" cx="154" cy="126" r="3.3"/>
+        <circle class="star-white" cx="222" cy="52" r="3.4"/>
+        <circle class="star-violet" cx="306" cy="112" r="3.3"/>
+      </svg>`,
+    'Орион': `
+      <svg viewBox="0 0 330 390" aria-hidden="true">
+        <path d="M82 64 L136 142 L118 250 L66 330"/>
+        <path d="M242 70 L190 146 L208 252 L266 326"/>
+        <path d="M136 142 L190 146"/>
+        <path d="M118 250 L208 252"/>
+        <path d="M140 180 L164 190 L188 200"/>
+        <circle class="star-white" cx="82" cy="64" r="3.6"/>
+        <circle class="star-violet" cx="242" cy="70" r="3.6"/>
+        <circle class="star-blue" cx="136" cy="142" r="3.3"/>
+        <circle class="star-white" cx="190" cy="146" r="3.3"/>
+        <circle class="star-violet" cx="118" cy="250" r="3.2"/>
+        <circle class="star-blue" cx="208" cy="252" r="3.2"/>
+        <circle class="star-white" cx="66" cy="330" r="3.5"/>
+        <circle class="star-violet" cx="266" cy="326" r="3.5"/>
+        <circle class="star-white" cx="140" cy="180" r="2.4"/>
+        <circle class="star-white" cx="164" cy="190" r="2.4"/>
+        <circle class="star-white" cx="188" cy="200" r="2.4"/>
+      </svg>`,
+    'Большая Медведица': `
+      <svg viewBox="0 0 420 250" aria-hidden="true">
+        <path d="M42 160 L94 116 L154 128 L174 176 L112 192 L94 116"/>
+        <path d="M154 128 L216 96 L284 84 L352 54"/>
+        <circle class="star-white" cx="42" cy="160" r="3.5"/>
+        <circle class="star-violet" cx="94" cy="116" r="3.3"/>
+        <circle class="star-blue" cx="154" cy="128" r="3.3"/>
+        <circle class="star-white" cx="174" cy="176" r="3.3"/>
+        <circle class="star-violet" cx="112" cy="192" r="3.3"/>
+        <circle class="star-blue" cx="216" cy="96" r="3.3"/>
+        <circle class="star-white" cx="284" cy="84" r="3.3"/>
+        <circle class="star-violet" cx="352" cy="54" r="3.6"/>
+      </svg>`,
+    'Лебедь': `
+      <svg viewBox="0 0 320 300" aria-hidden="true">
+        <path d="M160 36 L160 104 L160 172 L160 262"/>
+        <path d="M62 144 L160 172 L258 128"/>
+        <circle class="star-white" cx="160" cy="36" r="3.3"/>
+        <circle class="star-violet" cx="160" cy="104" r="3.1"/>
+        <circle class="star-blue" cx="160" cy="172" r="3.3"/>
+        <circle class="star-white" cx="160" cy="262" r="3.3"/>
+        <circle class="star-violet" cx="62" cy="144" r="3.1"/>
+        <circle class="star-blue" cx="258" cy="128" r="3.1"/>
+      </svg>`,
+    'Скорпион': `
+      <svg viewBox="0 0 390 250" aria-hidden="true">
+        <path d="M42 90 L86 118 L128 106 L168 132 L206 166 L252 188 L300 166 L342 122 L324 74"/>
+        <circle class="star-white" cx="42" cy="90" r="3"/>
+        <circle class="star-violet" cx="86" cy="118" r="3"/>
+        <circle class="star-blue" cx="128" cy="106" r="3"/>
+        <circle class="star-white" cx="168" cy="132" r="3"/>
+        <circle class="star-violet" cx="206" cy="166" r="3.2"/>
+        <circle class="star-blue" cx="252" cy="188" r="3"/>
+        <circle class="star-white" cx="300" cy="166" r="3"/>
+        <circle class="star-violet" cx="342" cy="122" r="3.1"/>
+        <circle class="star-blue" cx="324" cy="74" r="3"/>
+      </svg>`
+  };
+
+  // Исходные данные можно вставлять в формате:
+  // [x, y, поворот, масштаб, название]
+  // Координаты ниже — из внешней системы, сайт сам нормализует их под экран.
+  const rawConstellations = [
+    [0.226980069221863, 1.05243353895258, 0, 0, 'Кассиопея'],
+    [2.96697246192776, 1.00356431989674, 0, 0, 'Большая Медведица'],
+    [1.45743719187786, 0.0625351470989568, 0, 0, 'Орион'],
+    [5.38861679906989, 0.767944870877505, 0, 0, 'Лебедь'],
+    [4.41577027400825, -0.616677184607156, 0, 0, 'Скорпион']
+  ];
+
+  const xValues = rawConstellations.map(([x]) => x);
+  const yValues = rawConstellations.map(([, y]) => y);
+  const minX = Math.min(...xValues);
+  const maxX = Math.max(...xValues);
+  const minY = Math.min(...yValues);
+  const maxY = Math.max(...yValues);
+
+  function normalize(value, min, max, padding = 0.12){
+    if(max === min) return 0.5;
+    return padding + ((value - min) / (max - min)) * (1 - padding * 2);
+  }
+
+  const constellationSettings = {
+    'Кассиопея': {size: 210, scale: .92, opacity: .76, rotate: -3},
+    'Большая Медведица': {size: 245, scale: 1.02, opacity: .76, rotate: -8},
+    'Орион': {size: 185, scale: .94, opacity: .72, rotate: 4},
+    'Лебедь': {size: 190, scale: .90, opacity: .66, rotate: 8, hideMobile: true},
+    'Скорпион': {size: 215, scale: .92, opacity: .64, rotate: -7, hideTablet: true}
+  };
+
+  rawConstellations.forEach(([rawX, rawY, rotate, scale, name], index) => {
+    const shape = constellationShapes[name];
+    if(!shape) return;
+
+    const settings = constellationSettings[name] || {};
+    const x = normalize(rawX, minX, maxX);
+    const y = normalize(rawY, minY, maxY);
+    const safeScale = scale > 0 ? scale : settings.scale || 1;
+    const safeRotate = rotate || settings.rotate || 0;
+
+    const item = document.createElement('div');
+    item.className = 'constellation';
+    item.dataset.name = name;
+    item.style.left = `${x * 100}%`;
+    item.style.top = `${y * 100}%`;
+    item.style.setProperty('--rotate', `${safeRotate}deg`);
+    item.style.setProperty('--scale', safeScale);
+    item.style.setProperty('--opacity', settings.opacity ?? .72);
+    item.style.setProperty('--size', `${settings.size || 210}px`);
+
+    if(index === 3) item.dataset.hideMobile = 'true';
+    if(index === 4) item.dataset.hideTablet = 'true';
+
+    item.innerHTML = shape;
+    layer.appendChild(item);
+  });
+})();
+</script>
+<script>(function(){const storageKey='brainstain_reviews_v3';const form=document.getElementById('reviewForm');const list=document.getElementById('reviewsList');const defaults=[{name:'Анна',details:'подготовка к ОГЭ',text:'Полина объясняет спокойно и понятно. Стало гораздо меньше страха перед задачами, появилась уверенность.'},{name:'Мария',details:'школьная физика',text:'Очень комфортные занятия: всё по делу, с поддержкой и понятным разбором сложных тем.'}];function get(){try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');return saved.length?saved:defaults}catch(e){return defaults}}function save(r){localStorage.setItem(storageKey,JSON.stringify(r))}function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}function render(){list.innerHTML='';get().forEach(r=>{const item=document.createElement('article');item.className='review-item';item.innerHTML='<strong>'+esc(r.name)+'</strong>'+(r.details?'<span>'+esc(r.details)+'</span>':'')+'<p>'+esc(r.text)+'</p>';list.appendChild(item)})}form.addEventListener('submit',e=>{e.preventDefault();const review={name:reviewName.value.trim(),details:reviewClass.value.trim(),text:reviewText.value.trim()};if(!review.name||!review.text)return;const current=get().filter(r=>!defaults.some(d=>d.name===r.name&&d.text===r.text));current.unshift(review);save(current);form.reset();render();list.scrollTo({left:0,behavior:'smooth'})});prevReview.onclick=()=>list.scrollBy({left:-list.clientWidth*.9,behavior:'smooth'});nextReview.onclick=()=>list.scrollBy({left:list.clientWidth*.9,behavior:'smooth'});render()})();</script>
+</body>
+</html>
